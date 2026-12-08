@@ -4,6 +4,7 @@ from django.conf import settings
 from habits.models import Habit
 from django.utils import timezone
 
+
 @shared_task
 def send_habit_reminder():
     """
@@ -16,7 +17,7 @@ def send_habit_reminder():
     habits_to_notify = Habit.objects.filter(
         time__hour=now.hour,
         time__minute=now.minute,
-        founder__telegram_chat_id__isnull = False
+        founder__telegram_chat_id__isnull=False
     )
     # habits_to_notify = Habit.objects.all()
 

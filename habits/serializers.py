@@ -21,7 +21,8 @@ class HabitSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if attrs.get("reward") and attrs.get("linked_habit"):
-            raise serializers.ValidationError("Исключите одновременный выбор связанной привычки и указания вознаграждения.")
+            raise serializers.ValidationError(
+                "Исключите одновременный выбор связанной привычки и указания вознаграждения.")
 
         linked = attrs.get("linked_habit")
         if linked and not linked.is_pleasant:
