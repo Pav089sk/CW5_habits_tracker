@@ -63,7 +63,7 @@ jobs:
 
   deploy:
     needs: test
-    if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'deploy')
+    if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'deploy' || github.ref_name == 'feature/docker_cw')
     runs-on: ubuntu-latest
     steps:
       - uses: appleboy/ssh-action@v1
