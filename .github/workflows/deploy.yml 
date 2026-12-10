@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - deploy
+      - feature/docker_cw
   pull_request:
 
 jobs:
