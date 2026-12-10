@@ -22,7 +22,7 @@ jobs:
       - name: Install poetry
         run: |
           pipx install poetry
-          poetry install --no--root
+          poetry install --no-root
       - run: poetry run flake8 .
   test:
     needs: lint
@@ -58,7 +58,7 @@ jobs:
       - name: Install poetry
         run: |
           pipx install poetry
-          poetry install --no--root
+          poetry install --no-root
       - run: poetry run python manage.py test
 
   deploy:
