@@ -12,11 +12,13 @@ class Habit(models.Model):
     time = models.TimeField(verbose_name='Время выполнения')
     action = models.CharField(max_length=200, verbose_name='Действие')
     is_pleasant = models.BooleanField(default=False, verbose_name='Приятная привычка')
-    linked_habit = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='linked_to',
-                                     verbose_name='Связанная привычка')
-    periodicity = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(7)], verbose_name='Периодичность (в днях)')
+    linked_habit = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name='linked_to', verbose_name='Связанная привычка')
+    periodicity = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(7)],
+                                                   verbose_name='Периодичность (в днях)')
     reward = models.CharField(max_length=200, blank=True, null=True, verbose_name='Вознаграждение')
-    execution_time = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(120)],verbose_name='Продолжительность (в секундах)')
+    execution_time = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(120)],
+                                                      verbose_name='Продолжительность (в секундах)')
     is_public = models.BooleanField(default=False, verbose_name='Публичная')
 
     class Meta:
